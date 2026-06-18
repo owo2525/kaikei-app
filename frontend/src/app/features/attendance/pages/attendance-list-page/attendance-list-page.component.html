@@ -1,0 +1,8 @@
+<h2 class="page-title">日別勤怠一覧</h2>
+
+<app-attendance-table
+  [records]="(records$ | async) || []"
+  [calculateWorkMinutes]="calculateWorkMinutes"
+  [formatMinutes]="formatMinutes"
+  (remove)="remove($event)"
+></app-attendance-table>

@@ -1,0 +1,43 @@
+<section class="panel">
+  <div class="field">
+    <label for="work-date">勤務日</label>
+    <input
+      id="work-date"
+      type="date"
+      [ngModel]="selectedDate"
+      (ngModelChange)="selectedDateChange.emit($event)"
+    >
+  </div>
+
+  <div class="status" *ngIf="todayRecord; else emptyState">
+    <span>状態</span>
+    <strong>{{ todayRecord.status }}</strong>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="status">
+      <span>状態</span>
+      <strong>未登録</strong>
+    </div>
+  </ng-template>
+
+  <div class="actions">
+    <button type="button" class="primary" (click)="clockIn.emit()" [disabled]="!!todayRecord">出勤</button>
+    <button
+      type="button"
+      (click)="emitStartBreak()"
+      [disabled]="!todayRecord || todayRecord.status !== 'working'"
+    >休憩開始</button>
+    <button
+      type="button"
+      (click)="emitEndBreak()"
+      [disabled]="!todayRecord || todayRecord.status !== 'on_break'"
+    >休憩終了</button>
+    <button
+      type="button"
+      class="danger"
+      (click)="emitClockOut()"
+      [disabled]="!todayRecord || todayRecord.status === 'finished'"
+    >退勤</button>
+  </div>
+</section>

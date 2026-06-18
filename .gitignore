@@ -1,0 +1,9 @@
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.angular/
+frontend/.angular/
+npm-debug.log
+coverage/
+backend/target/

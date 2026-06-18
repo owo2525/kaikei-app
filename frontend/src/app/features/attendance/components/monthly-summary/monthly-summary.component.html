@@ -1,0 +1,14 @@
+<section class="summary" *ngIf="summary">
+  <div>
+    <span>対象月</span>
+    <strong>{{ summary.month }}</strong>
+  </div>
+  <div>
+    <span>勤務日数</span>
+    <strong>{{ summary.workDays }}日</strong>
+  </div>
+  <div>
+    <span>合計勤務時間</span>
+    <strong>{{ formatMinutes(summary.totalWorkMinutes) }}</strong>
+  </div>
+</section>

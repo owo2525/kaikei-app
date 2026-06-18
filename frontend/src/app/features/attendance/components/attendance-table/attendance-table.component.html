@@ -1,0 +1,31 @@
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>勤務日</th>
+        <th>出勤</th>
+        <th>退勤</th>
+        <th>休憩回数</th>
+        <th>勤務時間</th>
+        <th>状態</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of records; trackBy: trackById">
+        <td>{{ record.workDate }}</td>
+        <td>{{ record.clockInAt | date:'HH:mm' }}</td>
+        <td>{{ record.clockOutAt ? (record.clockOutAt | date:'HH:mm') : '-' }}</td>
+        <td>{{ record.breaks.length }}</td>
+        <td>{{ formatMinutes(calculateWorkMinutes(record)) }}</td>
+        <td><span class="status">{{ record.status }}</span></td>
+        <td>
+          <button type="button" (click)="remove.emit(record.id)">削除</button>
+        </td>
+      </tr>
+      <tr *ngIf="records.length === 0">
+        <td colspan="7" class="empty">勤怠データがありません</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

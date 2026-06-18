@@ -1,0 +1,17 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div>
+      <h1>勤怠管理</h1>
+      <p>Angular 9 + Akita localStorage edition</p>
+    </div>
+    <nav>
+      <a routerLink="/attendance/input" routerLinkActive="active">入力</a>
+      <a routerLink="/attendance/list" routerLinkActive="active">一覧</a>
+      <a routerLink="/attendance/monthly-summary" routerLinkActive="active">月間集計</a>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,21 @@
+<div class="heading">
+  <h2 class="page-title">月間集計</h2>
+  <label>
+    対象月
+    <input type="month" [ngModel]="selectedMonth" (ngModelChange)="changeMonth($event)">
+  </label>
+</div>
+
+<app-monthly-summary
+  [summary]="(summary$ | async) || undefined"
+  [formatMinutes]="formatMinutes"
+></app-monthly-summary>
+
+<div class="records">
+  <app-attendance-table
+    [records]="(monthlyRecords$ | async) || []"
+    [calculateWorkMinutes]="calculateWorkMinutes"
+    [formatMinutes]="formatMinutes"
+    (remove)="remove($event)"
+  ></app-attendance-table>
+</div>

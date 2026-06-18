@@ -1,0 +1,11 @@
+<h2 class="page-title">勤怠入力</h2>
+
+<app-attendance-action-panel
+  [todayRecord]="selectedDateRecord$ | async"
+  [selectedDate]="selectedDate"
+  (selectedDateChange)="changeSelectedDate($event)"
+  (clockIn)="clockIn()"
+  (clockOut)="clockOut($event)"
+  (startBreak)="startBreak($event)"
+  (endBreak)="endBreak($event)"
+></app-attendance-action-panel>

@@ -1,0 +1,29 @@
+services:
+  app-dev:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    command: npm start
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      API_PROXY_TARGET: "http://api-dev:8080"
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - api-dev
+
+  api-dev:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend:/api
+      - maven-cache:/root/.m2
+
+volumes:
+  maven-cache:
