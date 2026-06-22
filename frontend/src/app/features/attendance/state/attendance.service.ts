@@ -66,6 +66,8 @@ export class AttendanceService {
       });
     } catch (error) {
       localStorage.removeItem(this.storageKey);
+      console.error(error);
+      
     }
   }
 
